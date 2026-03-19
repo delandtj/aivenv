@@ -4,7 +4,7 @@ func Compress(tool string, text string, exitCode int) string {
 	switch tool {
 	case "git":
 		return compressGit(text, exitCode)
-	case "go":
+	case "go", "test", "build":
 		return compressGo(text, exitCode)
 	case "pytest", "python":
 		return compressPython(text, exitCode)
@@ -16,6 +16,10 @@ func Compress(tool string, text string, exitCode int) string {
 		return compressMake(text, exitCode)
 	case "docker":
 		return compressDocker(text, exitCode)
+	case "help":
+		return compressHelp(text, exitCode)
+	case "json":
+		return compressJSON(text, exitCode)
 	default:
 		return text
 	}

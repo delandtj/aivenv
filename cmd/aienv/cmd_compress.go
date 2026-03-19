@@ -7,6 +7,7 @@ import (
 	"os"
 	"strconv"
 
+	"github.com/xmonader/aienv/internal/classify"
 	"github.com/xmonader/aienv/internal/compress"
 	"github.com/xmonader/aienv/internal/llm"
 	"github.com/xmonader/aienv/internal/semantic"
@@ -39,8 +40,16 @@ func cmdCompress() {
 
 	// Layer 2: semantic compression (tool-aware) — runs on clean but unmodified text
 	// so tool-specific regexes can match expected output formats
-	if *hint != "" {
-		text = semantic.Compress(*hint, text, *exitCode)
+	effectiveHint := *hint
+	if effectiveHint == "" {
+		// Auto-classify output to find the right compressor
+		outputType, confidence := classify.Classify(text)
+		if confidence > 0.3 {
+			effectiveHint = classify.HintFromClassification(outputType)
+		}
+	}
+	if effectiveHint != "" {
+		text = semantic.Compress(effectiveHint, text, *exitCode)
 	}
 
 	// Layer 3: universal cleanup on whatever remains
