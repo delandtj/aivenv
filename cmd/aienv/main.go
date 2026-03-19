@@ -20,8 +20,10 @@ func main() {
 		cmdOutline()
 	case "briefing":
 		cmdBriefing()
+	case "squeeze":
+		cmdSqueeze()
 	case "version":
-		fmt.Println("aienv 0.1.0")
+		fmt.Println("aienv 0.2.0")
 	default:
 		fmt.Fprintf(os.Stderr, "unknown command: %s\n", os.Args[1])
 		printUsage()
@@ -37,5 +39,6 @@ Commands:
   compress    Compress stdin (used by shims)
   outline     Show file outline/map
   briefing    Show directory briefing
+  squeeze     Pipe output through LLM for intelligent compression
   version     Print version`)
 }

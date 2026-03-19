@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"github.com/xmonader/aienv/internal/compress"
+	"github.com/xmonader/aienv/internal/llm"
 	"github.com/xmonader/aienv/internal/semantic"
 )
 
@@ -15,6 +16,7 @@ func cmdCompress() {
 	fs := flag.NewFlagSet("compress", flag.ExitOnError)
 	hint := fs.String("hint", "", "tool hint (git, go, cargo, npm, pytest, etc.)")
 	exitCode := fs.Int("exit-code", 0, "exit code of the original command")
+	command := fs.String("command", "", "original command (for LLM context)")
 	fs.Parse(os.Args[2:])
 
 	// Also check env var for exit code (set by shim)
@@ -45,6 +47,21 @@ func cmdCompress() {
 	text = compress.NormalizeWhitespace(text)
 	text = compress.CompressTables(text)
 	text = compress.SmartTruncate(text, *exitCode)
+
+	// Layer 4: LLM squeeze — if output is still large and LLM is configured
+	originalLen := len(input)
+	compressedLen := len(text)
+	compressionRatio := float64(compressedLen) / float64(originalLen+1)
+
+	// Only invoke LLM if: output is still large AND heuristics didn't compress much
+	cfg := llm.GetConfig()
+	if cfg.Enabled && compressedLen > 300 && compressionRatio > 0.5 {
+		cmd := *command
+		if cmd == "" && *hint != "" {
+			cmd = *hint
+		}
+		text = llm.Squeeze(cfg, text, cmd)
+	}
 
 	fmt.Print(text)
 }

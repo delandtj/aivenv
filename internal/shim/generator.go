@@ -64,7 +64,7 @@ tmpout=$(mktemp)
 ec=$?
 
 # Compress output
-AIENV_EXIT_CODE=$ec %AIENV_BIN% compress --hint=%HINT% --exit-code=$ec < "$tmpout"
+AIENV_EXIT_CODE=$ec %AIENV_BIN% compress --hint=%HINT% --exit-code=$ec --command="%TOOL_NAME% $*" < "$tmpout"
 rm -f "$tmpout"
 exit $ec
 `
