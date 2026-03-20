@@ -246,6 +246,114 @@ enabled = false                   # no LLM for this project
 
 **Merge rules:** `add` and `skip` lists accumulate across global + project. Everything else: project overrides global.
 
+## Using with AI Coding Agents
+
+### Claude Code
+
+Claude Code runs shell commands via its Bash tool. To make Claude Code use aienv, activate it in your shell before launching `claude`:
+
+```bash
+# 1. Build and install aienv
+cd /path/to/aienv && make build
+cp aienv /usr/local/bin/
+
+# 2. Activate aienv in your terminal
+source <(aienv activate)
+
+# 3. Launch Claude Code from the same shell
+claude
+```
+
+Claude Code will now inherit the modified `$PATH` with aienv shims. Every `cat`, `git`, `go test`, etc. that Claude runs goes through the compressor automatically. Claude doesn't need to know aienv exists — it just sees smaller output.
+
+For persistent use, add activation to your shell profile:
+
+```bash
+# ~/.bashrc or ~/.zshrc
+export PATH="/usr/local/bin:$PATH"
+source <(aienv activate) 2>/dev/null
+```
+
+To enable LLM squeeze for maximum compression:
+
+```bash
+export OPENROUTER_API_KEY=sk-or-...
+source <(aienv activate)
+claude
+```
+
+**Tip:** Claude Code has its own `Read` tool for files, which bypasses `cat`. aienv's `cat` shim helps when Claude falls back to `cat` via the Bash tool, and the `git`/`go`/`make` shims help with every build and test command Claude runs.
+
+### OpenCode
+
+[OpenCode](https://github.com/opencode-ai/opencode) runs shell commands similarly. Activate aienv before launching:
+
+```bash
+# Activate aienv
+source <(aienv activate)
+
+# Launch OpenCode
+opencode
+```
+
+OpenCode relies more heavily on shell commands for file reading and code exploration than Claude Code does, so aienv's `cat` outline shim and session cache have a bigger impact. Every file OpenCode reads through `cat` gets the outline treatment — structure first, details on demand.
+
+For a project-specific setup, create a `.aienvrc` in your repo:
+
+```ini
+# .aienvrc — checked into the repo, works for all team members
+
+[shims]
+add = pnpm
+
+[behavior]
+cat_mode = outline
+
+[llm]
+enabled = true
+```
+
+Then anyone on the team gets the same optimized experience:
+
+```bash
+cd myproject/
+source <(aienv activate)    # picks up .aienvrc automatically
+opencode                     # compressed output for all commands
+```
+
+### Other Agents (Aider, Cursor, Copilot CLI)
+
+The pattern is the same for any agent that runs shell commands:
+
+```bash
+source <(aienv activate)
+<launch-your-agent>
+```
+
+aienv works at the `$PATH` level, so it's agent-agnostic. Any process that calls `git`, `cat`, `go`, `make`, etc. in the activated shell gets compressed output.
+
+For agents that spawn their own shell (like Cursor's integrated terminal), you may need to add the activation to your shell profile (`~/.bashrc`) so child shells inherit it.
+
+### What Gets Compressed (and What Doesn't)
+
+When an AI agent runs commands through aienv:
+
+| Agent Action | Without aienv | With aienv |
+|---|---|---|
+| Reads a 500-line file | 500 lines, ~2000 tokens | 12-line outline, ~50 tokens |
+| Reads same file again | 500 lines again | "unchanged" — 1 line |
+| Runs `go test -v` (all pass) | 50+ lines of RUN/PASS | 1 summary line |
+| Runs `go test` (2 failures) | 50+ lines | 2 failure details only |
+| Runs `git status` | 15 verbose lines | 3 compact lines |
+| Runs `npm install` | 30+ lines of warnings | 2-3 summary lines |
+| Runs `git diff` | Full diff | Full diff (errors/diffs are never compressed away) |
+
+Things aienv intentionally does **not** compress:
+- Error output when commands fail (preserved in full)
+- `git diff` content (exact changes matter)
+- Short output (<30 lines on success) that's already compact
+- Any command run with `AIENV_RAW=1`
+
 ## How It Works
 
 ### Architecture
