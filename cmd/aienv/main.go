@@ -25,6 +25,8 @@ func main() {
 		cmdBriefing()
 	case "squeeze":
 		cmdSqueeze()
+	case "mcp":
+		cmdMCP()
 	case "version":
 		fmt.Printf("aienv %s\n", Version)
 	default:
@@ -43,5 +45,6 @@ Commands:
   outline     Show file outline/map
   briefing    Show directory briefing
   squeeze     Pipe output through LLM for intelligent compression
+  mcp         Run as MCP server (stdio transport)
   version     Print version`)
 }

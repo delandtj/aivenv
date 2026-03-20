@@ -248,7 +248,76 @@ enabled = false                   # no LLM for this project
 
 ## Using with AI Coding Agents
 
-### Claude Code
+### MCP Server (Recommended)
+
+The MCP server is the deepest integration — it replaces the agent's built-in file reading, directory listing, and command execution with aienv's compressed versions. This catches file reads that shell shims can't intercept.
+
+```bash
+# Build
+make build
+
+# Test it works
+echo '{}' | ./aienv mcp
+```
+
+**Claude Code** — add to `.claude/settings.json` or `~/.claude/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "aienv": {
+      "command": "/path/to/aienv",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+**OpenCode** — add to your `opencode.json` or config:
+
+```json
+{
+  "mcpServers": {
+    "aienv": {
+      "command": "/path/to/aienv",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+The MCP server provides these tools to the agent:
+
+| Tool | Purpose | Token Savings |
+|------|---------|---------------|
+| `read_file` | Outline on first read, "unchanged" on re-read, diff on modified | 90-99% |
+| `read_file_full` | Full content when the agent needs it | 0% (escape hatch) |
+| `read_file_lines` | Specific line range after seeing the outline | 80-95% |
+| `list_directory` | Compact briefing instead of `ls` | 60-80% |
+| `run_command` | Full compression pipeline for any shell command | 40-90% |
+| `search_files` | Compressed grep results with truncation | 40-60% |
+
+**With LLM squeeze** — set the env var before the agent launches:
+
+```json
+{
+  "mcpServers": {
+    "aienv": {
+      "command": "/path/to/aienv",
+      "args": ["mcp"],
+      "env": {
+        "OPENROUTER_API_KEY": "sk-or-..."
+      }
+    }
+  }
+}
+```
+
+### Shell Shims (Fallback)
+
+For agents that don't support MCP, or as an additional layer on top of MCP, activate shell shims before launching the agent:
+
+### Claude Code (shell shims)
 
 Claude Code runs shell commands via its Bash tool. To make Claude Code use aienv, activate it in your shell before launching `claude`:
 
