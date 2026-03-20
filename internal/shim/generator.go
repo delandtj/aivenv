@@ -85,6 +85,7 @@ rm -f "$tmpout"
 exit $ec
 `
 
+// GenerateShims creates executable shim scripts in shimDir for each tool.
 func GenerateShims(shimDir string, aienvBin string, tools []detect.ToolInfo, cfg config.Config) error {
 	if err := os.MkdirAll(shimDir, 0755); err != nil {
 		return fmt.Errorf("create shim dir: %w", err)

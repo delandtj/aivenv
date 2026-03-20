@@ -6,6 +6,7 @@ import (
 	"strings"
 )
 
+// Entry represents a single item in a file outline (function, type, method, etc.).
 type Entry struct {
 	Kind string // func, type, method, class, def, const, var, etc.
 	Name string
@@ -13,6 +14,7 @@ type Entry struct {
 	Info string // extra info: "6 fields", "returns error", etc.
 }
 
+// Generate produces a compact structural outline of a source file based on its language.
 func Generate(filePath string, content string) string {
 	ext := filepath.Ext(filePath)
 	lines := strings.Split(content, "\n")
@@ -63,6 +65,7 @@ func Generate(filePath string, content string) string {
 	return b.String()
 }
 
+// ExtractLines returns a specific line range from content, formatted with line numbers.
 func ExtractLines(content string, rangeSpec string) string {
 	lines := strings.Split(content, "\n")
 	start, end := parseRange(rangeSpec, len(lines))

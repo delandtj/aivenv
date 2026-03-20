@@ -1,10 +1,13 @@
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+LDFLAGS := -ldflags="-s -w -X main.Version=$(VERSION)"
+
 .PHONY: build test clean install fmt vet lint cover
 
 build:
-	go build -o aienv ./cmd/aienv
+	go build $(LDFLAGS) -o aienv ./cmd/aienv
 
 test:
-	go test ./...
+	go test -race ./...
 
 fmt:
 	gofmt -w .
@@ -15,7 +18,7 @@ vet:
 lint: fmt vet
 
 cover:
-	go test -coverprofile=coverage.out ./...
+	go test -race -coverprofile=coverage.out ./...
 	go tool cover -func=coverage.out | tail -1
 	@rm -f coverage.out
 

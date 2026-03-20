@@ -17,6 +17,7 @@ const (
 	defaultModel    = "google/gemini-2.0-flash-001"
 )
 
+// Config holds LLM API connection settings for the squeeze feature.
 type Config struct {
 	APIKey  string
 	Model   string
@@ -24,6 +25,7 @@ type Config struct {
 	Enabled bool
 }
 
+// GetConfig reads LLM configuration from environment variables.
 func GetConfig() Config {
 	cfg := Config{}
 

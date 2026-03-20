@@ -2,3 +2,4 @@
 .aienv/
 bin/
 dist/
+coverage.out

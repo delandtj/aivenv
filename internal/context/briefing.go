@@ -7,6 +7,7 @@ import (
 	"strings"
 )
 
+// GenerateBriefing returns a compact summary of a directory's contents including file counts, LOC, and key files.
 func GenerateBriefing(dir string) string {
 	entries, err := os.ReadDir(dir)
 	if err != nil {

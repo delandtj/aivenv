@@ -1,5 +1,6 @@
 package semantic
 
+// Compress applies tool-specific output compression based on the tool hint and exit code.
 func Compress(tool string, text string, exitCode int) string {
 	switch tool {
 	case "git":

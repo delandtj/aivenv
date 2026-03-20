@@ -7,6 +7,7 @@ import (
 
 var multiSpace = regexp.MustCompile(`[ \t]{2,}`)
 
+// CompressTables detects tabular output with multi-space alignment and compresses it to tab-separated format.
 func CompressTables(s string) string {
 	lines := strings.Split(s, "\n")
 	if len(lines) < 2 {

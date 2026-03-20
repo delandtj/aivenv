@@ -13,6 +13,7 @@ var (
 	multiNewline = regexp.MustCompile(`\n{2,}`)
 )
 
+// NormalizeWhitespace strips trailing spaces, collapses blank lines, and removes decorative/progress lines.
 func NormalizeWhitespace(s string) string {
 	s = trailingWS.ReplaceAllString(s, "\n")
 	s = decorativeLn.ReplaceAllString(s, "")

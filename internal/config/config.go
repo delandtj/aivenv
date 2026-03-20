@@ -8,6 +8,7 @@ import (
 	"strings"
 )
 
+// Config holds all aienv settings loaded from ~/.aienvrc and .aienvrc files.
 type Config struct {
 	// Shims
 	ExtraShims  []string          // additional commands to shim
@@ -28,6 +29,7 @@ type Config struct {
 	LLMThreshold int    // min chars to trigger LLM (default 300)
 }
 
+// DefaultConfig returns a Config with sensible default values.
 func DefaultConfig() Config {
 	return Config{
 		CustomHints:  make(map[string]string),

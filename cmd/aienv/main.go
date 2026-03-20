@@ -5,6 +5,9 @@ import (
 	"os"
 )
 
+// Version is set at build time via -ldflags="-X main.Version=v0.3.0".
+var Version = "dev"
+
 func main() {
 	if len(os.Args) < 2 {
 		printUsage()
@@ -23,7 +26,7 @@ func main() {
 	case "squeeze":
 		cmdSqueeze()
 	case "version":
-		fmt.Println("aienv 0.2.0")
+		fmt.Printf("aienv %s\n", Version)
 	default:
 		fmt.Fprintf(os.Stderr, "unknown command: %s\n", os.Args[1])
 		printUsage()

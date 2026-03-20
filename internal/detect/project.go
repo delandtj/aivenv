@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 )
 
+// Project holds detected metadata about the current project directory.
 type Project struct {
 	Type      string // go, rust, python, node, unknown
 	Dir       string
@@ -14,6 +15,7 @@ type Project struct {
 	Languages []string
 }
 
+// DetectProject scans dir for build files to determine the project type, language, and tooling.
 func DetectProject(dir string) Project {
 	p := Project{
 		Dir:  dir,

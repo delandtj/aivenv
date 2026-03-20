@@ -4,6 +4,7 @@ import (
 	"os/exec"
 )
 
+// ToolInfo describes a command to be shimmed, with its real path and compressor hint.
 type ToolInfo struct {
 	Name     string
 	RealPath string
@@ -63,6 +64,7 @@ var projectTools = map[string][]struct {
 	},
 }
 
+// ToolsToShim returns the list of tools that should be shimmed for the given project.
 func ToolsToShim(proj Project) []ToolInfo {
 	seen := make(map[string]bool)
 	var tools []ToolInfo

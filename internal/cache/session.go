@@ -9,6 +9,7 @@ import (
 	"strings"
 )
 
+// FileStatus indicates whether a file is new, unchanged, or changed since last read.
 type FileStatus int
 
 const (
@@ -17,6 +18,7 @@ const (
 	FileChanged
 )
 
+// FileInfo stores metadata about a previously read file.
 type FileInfo struct {
 	Hash    string `json:"hash"`
 	Lines   int    `json:"lines"`
@@ -24,11 +26,13 @@ type FileInfo struct {
 	Content string `json:"-"` // not persisted, used for diff
 }
 
+// Session tracks file reads within an aienv activation for cache and diff support.
 type Session struct {
 	dir   string
 	files map[string]*FileInfo
 }
 
+// NewSession creates or loads a session from the given directory.
 func NewSession(dir string) *Session {
 	s := &Session{
 		dir:   dir,
@@ -38,6 +42,7 @@ func NewSession(dir string) *Session {
 	return s
 }
 
+// CheckFile returns the status of a file relative to the last recorded read.
 func (s *Session) CheckFile(path string, content []byte) FileStatus {
 	hash := hashContent(content)
 	abs, _ := filepath.Abs(path)
@@ -52,6 +57,7 @@ func (s *Session) CheckFile(path string, content []byte) FileStatus {
 	return FileChanged
 }
 
+// RecordFile stores the file's content hash and metadata in the session cache.
 func (s *Session) RecordFile(path string, content []byte) {
 	abs, _ := filepath.Abs(path)
 	hash := hashContent(content)
@@ -70,11 +76,13 @@ func (s *Session) RecordFile(path string, content []byte) {
 	s.save()
 }
 
+// GetFileInfo returns stored metadata for a previously read file.
 func (s *Session) GetFileInfo(path string) *FileInfo {
 	abs, _ := filepath.Abs(path)
 	return s.files[abs]
 }
 
+// GetDiff returns a simple line-by-line diff between the cached and new content.
 func (s *Session) GetDiff(path string, newContent []byte) string {
 	abs, _ := filepath.Abs(path)
 	oldInfo := s.files[abs]

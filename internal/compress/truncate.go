@@ -10,6 +10,7 @@ const (
 	maxLinesFailure = 80
 )
 
+// SmartTruncate limits output length based on exit code. Success output is truncated aggressively; failure output preserves error lines with context.
 func SmartTruncate(s string, exitCode int) string {
 	lines := strings.Split(s, "\n")
 	maxLines := maxLinesSuccess
