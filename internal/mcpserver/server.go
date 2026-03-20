@@ -287,19 +287,19 @@ func detectHint(command string) string {
 	}
 	cmd := filepath.Base(parts[0])
 	hints := map[string]string{
-		"git":    "git",
-		"go":     "go",
-		"cargo":  "cargo",
-		"rustc":  "rustc",
-		"npm":    "npm",
-		"yarn":   "npm",
-		"pnpm":   "npm",
-		"bun":    "npm",
-		"pytest": "pytest",
-		"python": "python",
+		"git":     "git",
+		"go":      "go",
+		"cargo":   "cargo",
+		"rustc":   "rustc",
+		"npm":     "npm",
+		"yarn":    "npm",
+		"pnpm":    "npm",
+		"bun":     "npm",
+		"pytest":  "pytest",
+		"python":  "python",
 		"python3": "python",
-		"make":   "make",
-		"docker": "docker",
+		"make":    "make",
+		"docker":  "docker",
 	}
 	if h, ok := hints[cmd]; ok {
 		return h
