@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/xmonader/aienv/internal/config"
 	"github.com/xmonader/aienv/internal/detect"
 )
 
@@ -84,7 +85,7 @@ rm -f "$tmpout"
 exit $ec
 `
 
-func GenerateShims(shimDir string, aienvBin string, tools []detect.ToolInfo) error {
+func GenerateShims(shimDir string, aienvBin string, tools []detect.ToolInfo, cfg config.Config) error {
 	if err := os.MkdirAll(shimDir, 0755); err != nil {
 		return fmt.Errorf("create shim dir: %w", err)
 	}
@@ -93,7 +94,11 @@ func GenerateShims(shimDir string, aienvBin string, tools []detect.ToolInfo) err
 		var content string
 		switch tool.Name {
 		case "cat":
-			content = catShimTemplate
+			if cfg.CatMode == "full" {
+				content = genericShimTemplate // full mode: just compress, no outline
+			} else {
+				content = catShimTemplate
+			}
 		case "ls":
 			content = lsShimTemplate
 		default:

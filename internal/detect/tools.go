@@ -102,3 +102,42 @@ func ToolsToShim(proj Project) []ToolInfo {
 
 	return tools
 }
+
+// AddTool adds a tool to the list if it exists on the system and isn't already present.
+func AddTool(tools []ToolInfo, name string, hint string) []ToolInfo {
+	for _, t := range tools {
+		if t.Name == name {
+			return tools // already present
+		}
+	}
+	path, err := exec.LookPath(name)
+	if err != nil {
+		return tools // not installed
+	}
+	return append(tools, ToolInfo{Name: name, RealPath: path, Hint: hint})
+}
+
+// RemoveTools removes the named tools from the list.
+func RemoveTools(tools []ToolInfo, names []string) []ToolInfo {
+	skip := make(map[string]bool)
+	for _, n := range names {
+		skip[n] = true
+	}
+	var result []ToolInfo
+	for _, t := range tools {
+		if !skip[t.Name] {
+			result = append(result, t)
+		}
+	}
+	return result
+}
+
+// SetHint updates the hint for a named tool if it exists in the list.
+func SetHint(tools []ToolInfo, name string, hint string) []ToolInfo {
+	for i := range tools {
+		if tools[i].Name == name {
+			tools[i].Hint = hint
+		}
+	}
+	return tools
+}
