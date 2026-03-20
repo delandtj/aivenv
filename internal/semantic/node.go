@@ -7,14 +7,14 @@ import (
 )
 
 var (
-	npmWarn     = regexp.MustCompile(`(?m)^npm warn .+$`)
-	npmAdded    = regexp.MustCompile(`added (\d+) packages`)
-	npmAudit    = regexp.MustCompile(`(\d+) vulnerabilities`)
-	jestPass    = regexp.MustCompile(`Tests:\s+(\d+) passed`)
-	jestFail    = regexp.MustCompile(`Tests:\s+(\d+) failed`)
-	jestSuites  = regexp.MustCompile(`Test Suites:\s+(.+)$`)
-	mochaPass   = regexp.MustCompile(`(\d+) passing`)
-	mochaFail   = regexp.MustCompile(`(\d+) failing`)
+	npmWarn    = regexp.MustCompile(`(?m)^npm warn .+$`)
+	npmAdded   = regexp.MustCompile(`added (\d+) packages`)
+	npmAudit   = regexp.MustCompile(`(\d+) vulnerabilities`)
+	jestPass   = regexp.MustCompile(`Tests:\s+(\d+) passed`)
+	jestFail   = regexp.MustCompile(`Tests:\s+(\d+) failed`)
+	jestSuites = regexp.MustCompile(`Test Suites:\s+(.+)$`)
+	mochaPass  = regexp.MustCompile(`(\d+) passing`)
+	mochaFail  = regexp.MustCompile(`(\d+) failing`)
 )
 
 func compressNode(text string, exitCode int) string {

@@ -6,12 +6,12 @@ import (
 )
 
 type Project struct {
-	Type       string   // go, rust, python, node, unknown
-	Dir        string
-	BuildFile  string   // go.mod, Cargo.toml, etc.
-	HasMake    bool
-	HasGit     bool
-	Languages  []string
+	Type      string // go, rust, python, node, unknown
+	Dir       string
+	BuildFile string // go.mod, Cargo.toml, etc.
+	HasMake   bool
+	HasGit    bool
+	Languages []string
 }
 
 func DetectProject(dir string) Project {

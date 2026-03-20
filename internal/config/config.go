@@ -10,16 +10,16 @@ import (
 
 type Config struct {
 	// Shims
-	ExtraShims   []string          // additional commands to shim
-	SkipShims    []string          // commands to NOT shim
-	CustomHints  map[string]string // command → compressor hint mapping
+	ExtraShims  []string          // additional commands to shim
+	SkipShims   []string          // commands to NOT shim
+	CustomHints map[string]string // command → compressor hint mapping
 
 	// Behavior
-	CatMode      string // "outline" (default), "full", "head"
-	HeadLines    int    // lines to show in head mode (default 40)
-	MaxTruncate  int    // max lines before truncation (default 30 success, 80 fail)
-	CdBriefing   bool   // show briefing on cd (default true)
-	Verbose      bool   // show compression stats
+	CatMode     string // "outline" (default), "full", "head"
+	HeadLines   int    // lines to show in head mode (default 40)
+	MaxTruncate int    // max lines before truncation (default 30 success, 80 fail)
+	CdBriefing  bool   // show briefing on cd (default true)
+	Verbose     bool   // show compression stats
 
 	// LLM
 	LLMEnabled   *bool  // nil = auto (use if key available), true/false = override

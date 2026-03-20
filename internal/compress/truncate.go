@@ -42,7 +42,7 @@ func truncateKeepErrors(lines []string, max int) string {
 			strings.Contains(lower, "warning") ||
 			strings.Contains(lower, "warn") {
 			// Mark this line and 2 lines of context
-			for j := max0(i-2); j <= min0(i+2, len(lines)-1); j++ {
+			for j := max0(i - 2); j <= min0(i+2, len(lines)-1); j++ {
 				important = append(important, j)
 			}
 		}

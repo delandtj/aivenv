@@ -12,7 +12,7 @@ import (
 type FileStatus int
 
 const (
-	FileNew       FileStatus = iota
+	FileNew FileStatus = iota
 	FileUnchanged
 	FileChanged
 )

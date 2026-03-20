@@ -18,10 +18,10 @@ const (
 )
 
 type Config struct {
-	APIKey   string
-	Model    string
-	BaseURL  string
-	Enabled  bool
+	APIKey  string
+	Model   string
+	BaseURL string
+	Enabled bool
 }
 
 func GetConfig() Config {
@@ -95,9 +95,9 @@ Output:
 }
 
 type chatRequest struct {
-	Model    string        `json:"model"`
-	Messages []chatMessage `json:"messages"`
-	MaxTokens int          `json:"max_tokens"`
+	Model     string        `json:"model"`
+	Messages  []chatMessage `json:"messages"`
+	MaxTokens int           `json:"max_tokens"`
 }
 
 type chatMessage struct {
